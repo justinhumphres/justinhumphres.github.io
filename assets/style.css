@@ -89,3 +89,4 @@ tr:hover td{color:var(--ink)}
 .totop svg{transition:transform .25s ease}
 .totop:hover svg{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.totop svg{transition:none}}
+.links .what{text-wrap:balance}

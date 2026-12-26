@@ -73,15 +73,17 @@ footer{max-width:1240px;margin:0 auto;padding:0 var(--pad) 40px;display:flex;fle
 footer::before{content:"";flex:0 0 100%;border-top:1px solid var(--rule);margin-bottom:12px}
 footer a{color:var(--ink);text-underline-offset:.2em}
 @media (hover:hover){
-th,td{transition:background-color .3s ease,color .3s ease,text-indent .3s ease,padding-right .3s ease}
+th,td{transition:background-color .3s ease,color .3s ease,text-indent .3s ease}
 tr:hover th,tr:hover td{background-color:rgba(242,244,245,.1)}
 tr:hover th{border-radius:8px 0 0 8px}
 th .t{display:inline-block;transition:transform .3s ease}
 tr:hover th .t{transform:translateX(14px)}
 tr:hover td{color:var(--ink)}
-tr:hover td:last-child{padding-right:14px;border-radius:0 8px 8px 0}
+tr:hover td:last-child{border-radius:0 8px 8px 0}
+td .v{display:inline-block;transition:transform .3s ease}
+tr:hover td .v{transform:translateX(-14px)}
 }
-@media (prefers-reduced-motion:reduce){tr,th,td,th .t{transition:none}}
+@media (prefers-reduced-motion:reduce){tr,th,td,th .t,td .v{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}
 .school-link:hover{opacity:.7}
 .blurb{letter-spacing:-.008em;text-wrap:pretty}

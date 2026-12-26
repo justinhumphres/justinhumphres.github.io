@@ -17,11 +17,11 @@ nav a{text-decoration:none;padding:10px 0}
 .hero{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 .hero-in{container-type:inline-size}
 .hero-in{display:flex;align-items:stretch;gap:3.5%}
-.hero-text{flex:none;display:flex;flex-direction:column;justify-content:space-between;--name:9.61cqw}
+.hero-text{flex:none;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--name)*.05);--name:10.15cqw}
 h1{margin:0;font:400 var(--name)/1 Anton,Impact,sans-serif;letter-spacing:.035em;text-transform:uppercase}
 .role{margin:0;font-size:calc(var(--name)*0.2847);line-height:1.25;letter-spacing:-.01em;color:var(--mute);white-space:nowrap}
 .photo{flex:1 1 0;min-width:0;position:relative;align-self:flex-start}
-.photo .bg{width:100%;height:auto;aspect-ratio:1400/793;object-fit:cover;display:block;clip-path:url(#bars)}
+.photo .bg{width:100%;height:auto;aspect-ratio:1340/793;object-fit:cover;object-position:left center;display:block;clip-path:url(#bars)}
 main{max-width:1240px;margin:0 auto;padding:120px var(--pad) 0}
 section{border-top:1px solid var(--ink);padding:22px 0 84px;display:flex;flex-wrap:wrap;gap:20px 48px;scroll-margin-top:16px}
 section:last-child{padding-bottom:64px}

@@ -51,3 +51,4 @@ h1 .first{font-size:1.65em;margin-left:-.02em}
 .school{width:210px;height:auto;display:block;margin-bottom:22px}
 #last{display:inline-block}
 #about p{max-width:none!important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:wrap}
+#work td{text-align:right;padding-right:0}

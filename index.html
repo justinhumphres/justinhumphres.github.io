@@ -129,10 +129,15 @@
 </main>
 <footer><span>© 2026 Justin Humphres. All rights reserved.</span><a class="totop" href="#top"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5v-11M3.5 7 8 2.5 12.500 7"/></svg><span>Top</span></a></footer>
 <script>
-document.getElementById('email').addEventListener('click', function () {
-  var e = ['justin', ['justinhumphres', 'com'].join('.')].join(String.fromCharCode(64));
-  window.location.href = 'mai' + 'lto:' + e;
-});
+(function () {
+  var k = [124, 119, 113, 53, 128, 107, 126, 109, 123, 113, 127, 107, 119, 120, 124, 129, 124, 119, 70, 122, 110, 127, 119, 127, 109], b = document.getElementById('email');
+  b.addEventListener('click', function (ev) {
+    if (!ev.isTrusted) return;
+    var n = k.length, s = '';
+    for (var i = n - 1; i >= 0; i--) { var j = n - 1 - i; s += String.fromCharCode(k[i] - ((j * 7) % 13) - 3); }
+    window.location.href = ['ma', 'il', 'to'].join('') + String.fromCharCode(58) + s;
+  });
+})();
 </script>
 </body>
 </html>

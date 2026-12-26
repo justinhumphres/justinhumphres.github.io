@@ -97,3 +97,6 @@ tr:hover td:last-child::after{background-color:rgba(242,244,245,.1)}
 .totop:hover svg{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.totop svg{transition:none}}
 .links .what{text-wrap:balance}
+.photo .bg{opacity:0;transition:opacity .7s ease}
+.photo .bg.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.photo .bg{transition:none}}

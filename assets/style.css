@@ -29,7 +29,7 @@ h2{margin:0;flex:1 1 180px;font-size:15px;line-height:1.5;font-weight:500}
 .body{flex:3 1 480px;min-width:0}
 .body p{margin:0;max-width:36em}
 .body p+p{margin-top:14px}
-.lead{font-size:var(--lead);line-height:1.35;letter-spacing:-.01em;max-width:30em!important;text-wrap:pretty}
+.lead{font-size:calc(var(--lead)*.95);line-height:1.35;letter-spacing:-.01em;max-width:30em!important;text-wrap:pretty}
 .mute{color:var(--mute)}
 table{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
 th,td{padding:15px 16px 15px 0;border-top:1px solid var(--rule);font-weight:400;vertical-align:top}
@@ -60,3 +60,4 @@ td:last-child{text-align:right;padding-right:0}
 main h2{text-transform:uppercase;letter-spacing:.06em}
 header{position:relative;z-index:2}
 @media (max-width:700px){.hero{padding-top:12px}main{padding-top:26px}}
+#about .lead{hyphens:manual}

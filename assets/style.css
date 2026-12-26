@@ -50,3 +50,4 @@ h1 .first{font-size:1.65em;margin-left:-.02em}
 .lead+p{margin-top:28px!important}
 .school{width:210px;height:auto;display:block;margin-bottom:22px}
 #last{display:inline-block}
+#about p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:wrap}

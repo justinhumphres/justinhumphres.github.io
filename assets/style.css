@@ -57,3 +57,4 @@ td:last-child{text-align:right;padding-right:0}
 .sub{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .blurb{margin-bottom:28px!important;max-width:none!important;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:700px){.hero-in{flex-direction:column;gap:28px}.hero-text{--name:22.6cqw;gap:14px}}
+main h2{text-transform:uppercase;letter-spacing:.06em}

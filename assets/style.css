@@ -61,3 +61,10 @@ main h2{text-transform:uppercase;letter-spacing:.06em}
 header{position:relative;z-index:2}
 @media (max-width:700px){.hero{padding-top:12px}main{padding-top:26px}}
 #about .lead{hyphens:manual}
+@media (prefers-reduced-motion:no-preference){
+.mark{overflow:visible;transform-origin:50% 100%}
+.mark:hover{animation:twitch .55s .3s ease-in-out}
+.mark:hover rect{animation:comb .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes comb{0%,100%{transform:translateX(0)}45%{transform:translateX(calc(var(--d)*11px))}}
+@keyframes twitch{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-5deg)}50%{transform:translateX(3px) rotate(5deg)}80%{transform:translateX(-2px) rotate(-3deg)}}
+}

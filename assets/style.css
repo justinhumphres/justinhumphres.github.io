@@ -53,3 +53,4 @@ h1 .first{font-size:1.65em;margin-left:-.02em}
 #about p{max-width:none!important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:wrap}
 td:last-child{text-align:right;padding-right:0}
 .sub{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.blurb{margin-bottom:28px!important}

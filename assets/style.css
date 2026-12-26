@@ -22,7 +22,7 @@ h1{margin:0;font:400 var(--name)/1 Anton,Impact,sans-serif;letter-spacing:.035em
 .role{margin:0;font-size:calc(var(--name)*0.2847);line-height:1.25;letter-spacing:-.01em;color:var(--mute);white-space:nowrap}
 .photo{flex:1 1 0;min-width:0;position:relative;align-self:flex-start}
 .photo .bg{width:100%;height:auto;aspect-ratio:1340/793;object-fit:cover;object-position:left center;display:block;clip-path:url(#bars)}
-main{max-width:1240px;margin:0 auto;padding:68px var(--pad) 0}
+main{max-width:1240px;margin:0 auto;padding:34px var(--pad) 0}
 section{border-top:1px solid var(--ink);padding:22px 0 84px;display:flex;flex-wrap:wrap;gap:20px 48px;scroll-margin-top:16px}
 section:last-child{padding-bottom:64px}
 h2{margin:0;flex:1 1 180px;font-size:15px;line-height:1.5;font-weight:500}
@@ -59,4 +59,4 @@ td:last-child{text-align:right;padding-right:0}
 @media (max-width:700px){.hero-in{flex-direction:column;gap:28px}.hero-text{--name:22.6cqw;gap:14px}}
 main h2{text-transform:uppercase;letter-spacing:.06em}
 header{position:relative;z-index:2}
-@media (max-width:700px){.hero{padding-top:12px}main{padding-top:52px}}
+@media (max-width:700px){.hero{padding-top:12px}main{padding-top:26px}}

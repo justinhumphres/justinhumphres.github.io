@@ -83,3 +83,9 @@ tr:hover td{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){tr,th,td{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}
 .school-link:hover{opacity:.7}
+.blurb{letter-spacing:-.008em;text-wrap:pretty}
+.totop{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.totop span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.totop svg{transition:transform .25s ease}
+.totop:hover svg{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.totop svg{transition:none}}

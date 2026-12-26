@@ -71,3 +71,13 @@ header{position:relative;z-index:2}
 footer{max-width:1240px;margin:0 auto;padding:0 var(--pad) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;font-size:14px;color:var(--mute)}
 footer::before{content:"";flex:0 0 100%;border-top:1px solid var(--rule);margin-bottom:12px}
 footer a{color:var(--ink);text-underline-offset:.2em}
+@media (hover:hover){
+tr{transition:opacity .3s ease}
+th{transition:text-indent .3s ease}
+td{transition:color .3s ease}
+tbody:hover tr{opacity:.42}
+tbody:hover tr:hover{opacity:1}
+tr:hover th{text-indent:10px}
+tr:hover td{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){tr,th,td{transition:none}}

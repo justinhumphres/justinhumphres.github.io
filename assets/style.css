@@ -68,3 +68,6 @@ header{position:relative;z-index:2}
 @keyframes comb{0%,100%{transform:translateX(0)}45%{transform:translateX(calc(var(--d)*11px))}}
 @keyframes twitch{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-5deg)}50%{transform:translateX(3px) rotate(5deg)}80%{transform:translateX(-2px) rotate(-3deg)}}
 }
+footer{max-width:1240px;margin:0 auto;padding:0 var(--pad) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;font-size:14px;color:var(--mute)}
+footer::before{content:"";flex:0 0 100%;border-top:1px solid var(--rule);margin-bottom:12px}
+footer a{color:var(--ink);text-underline-offset:.2em}

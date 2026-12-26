@@ -17,11 +17,11 @@ nav a{text-decoration:none;padding:10px 0}
 .hero{max-width:1240px;margin:0 auto;padding:26px var(--pad) 0}
 .hero-in{container-type:inline-size}
 .hero-in{display:flex;flex-direction:row-reverse;align-items:stretch;gap:3.5%}
-.hero-text{flex:none;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--name)*.05);--name:12.39cqw}
+.hero-text{flex:none;display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--name)*.05);--name:10.15cqw}
 h1{margin:0;font:400 var(--name)/1 Anton,Impact,sans-serif;letter-spacing:.035em;text-transform:uppercase}
 .role{margin:0;font-size:calc(var(--name)*0.2847);line-height:1.25;letter-spacing:-.01em;color:var(--mute);white-space:nowrap}
 .photo{flex:1 1 0;min-width:0;position:relative;align-self:flex-start}
-.photo .bg{width:100%;height:auto;aspect-ratio:1400/1242;object-fit:cover;object-position:left center;display:block;clip-path:url(#bars)}
+.photo .bg{width:100%;height:auto;aspect-ratio:1340/793;object-fit:cover;object-position:left center;display:block;clip-path:url(#bars)}
 main{max-width:1240px;margin:0 auto;padding:34px var(--pad) 0}
 section{border-top:1px solid var(--ink);padding:22px 0 84px;display:flex;flex-wrap:wrap;gap:20px 48px;scroll-margin-top:16px}
 section:last-child{padding-bottom:64px}
@@ -33,7 +33,8 @@ h2{margin:0;flex:1 1 180px;font-size:15px;line-height:1.5;font-weight:500}
 .mute{color:var(--mute)}
 table{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
 th,td{padding:15px 16px 15px 0;border-top:1px solid var(--rule);font-weight:400;vertical-align:top}
-tr:first-child th,tr:first-child td{border-top:0;padding-top:0}
+tr:first-child th,tr:first-child td{border-top:0}
+table{margin-top:-15px}
 td{color:var(--mute)}
 table+p{margin-top:28px!important}
 .links{display:flex;flex-direction:column;gap:26px}
@@ -72,12 +73,15 @@ footer{max-width:1240px;margin:0 auto;padding:0 var(--pad) 40px;display:flex;fle
 footer::before{content:"";flex:0 0 100%;border-top:1px solid var(--rule);margin-bottom:12px}
 footer a{color:var(--ink);text-underline-offset:.2em}
 @media (hover:hover){
-th{transition:text-indent .3s ease}
-td{transition:color .3s ease}
-tr:hover th{text-indent:10px}
+th,td{transition:background-color .3s ease,color .3s ease,text-indent .3s ease,padding-right .3s ease}
+tr:hover th,tr:hover td{background-color:rgba(242,244,245,.1)}
+tr:hover th{border-radius:8px 0 0 8px}
+th .t{display:inline-block;transition:transform .3s ease}
+tr:hover th .t{transform:translateX(14px)}
 tr:hover td{color:var(--ink)}
+tr:hover td:last-child{padding-right:14px;border-radius:0 8px 8px 0}
 }
-@media (prefers-reduced-motion:reduce){tr,th,td{transition:none}}
+@media (prefers-reduced-motion:reduce){tr,th,td,th .t{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}
 .school-link:hover{opacity:.7}
 .blurb{letter-spacing:-.008em;text-wrap:pretty}

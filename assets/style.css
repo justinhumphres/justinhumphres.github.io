@@ -81,3 +81,5 @@ tr:hover th{text-indent:10px}
 tr:hover td{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){tr,th,td{transition:none}}
+.school-link{display:inline-block;transition:opacity .25s ease}
+.school-link:hover{opacity:.7}

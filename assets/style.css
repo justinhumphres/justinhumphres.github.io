@@ -79,9 +79,9 @@ tr:hover th{border-radius:8px 0 0 8px}
 th .t{display:inline-block;transition:transform .3s ease}
 tr:hover th .t{transform:translateX(14px)}
 tr:hover td{color:var(--ink)}
-tr:hover td:last-child{border-radius:0 8px 8px 0}
-td .v{display:inline-block;transition:transform .3s ease}
-tr:hover td .v{transform:translateX(-14px)}
+td:last-child{position:relative}
+td:last-child::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:14px;border-radius:0 8px 8px 0;background-color:transparent;transition:background-color .3s ease}
+tr:hover td:last-child::after{background-color:rgba(242,244,245,.1)}
 }
 @media (prefers-reduced-motion:reduce){tr,th,td,th .t,td .v{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}

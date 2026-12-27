@@ -115,3 +115,7 @@ tr:hover td:last-child::after{background-color:rgba(242,244,245,.1)}
 .icon.x:hover{background:none;color:#000;border-color:#fff}
 .icon.li:hover::before,.icon.x:hover::before,.icon.ig:hover::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.icon,.icon::before{transition:none}}
+h1 .first,#last{background:linear-gradient(100deg,#3d3dff 0%,#5a3bff 45%,#c636ff 100%);-webkit-background-clip:text;background-clip:text;color:var(--ink);transition:color .5s ease}
+#last{display:inline-block}
+@media (hover:hover){h1 .first:hover,#last:hover{color:transparent}}
+@media (prefers-reduced-motion:reduce){h1 .first,#last{transition:none}}

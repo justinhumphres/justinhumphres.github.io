@@ -119,3 +119,4 @@ h1 .first,#last{background:linear-gradient(100deg,#3d3dff 0%,#5a3bff 45%,#c636ff
 #last{display:inline-block}
 @media (hover:hover){h1 .first:hover,#last:hover{color:transparent}}
 @media (prefers-reduced-motion:reduce){h1 .first,#last{transition:none}}
+h1 .first,#last,.photo .bar,header .mark{cursor:default}

@@ -126,8 +126,6 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @media (hover:hover){
 .links a:hover .name,.totop:hover span{color:transparent;text-decoration-color:#b25cff}
 .totop:hover svg{color:#b25cff}
-.mark:hover rect{fill:url(#mg)}
-.fmark:hover .mark rect{fill:url(#mg)}
 }
 nav a{background:linear-gradient(100deg,#8f78ff 0%,#b25cff 55%,#dc5cff 100%);-webkit-background-clip:text;background-clip:text;color:var(--ink);transition:color .35s ease}
 @media (hover:hover){nav a:hover{color:transparent}}

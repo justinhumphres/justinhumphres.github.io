@@ -21,7 +21,7 @@ nav a{text-decoration:none;padding:10px 0}
 h1{margin:0;font:400 var(--name)/1 Anton,Impact,sans-serif;letter-spacing:.035em;text-transform:uppercase}
 .role{margin:0;font-size:calc(var(--name)*0.2847);line-height:1.25;letter-spacing:-.01em;color:var(--mute);white-space:nowrap}
 .photo{flex:1 1 0;min-width:0;position:relative;align-self:flex-start}
-.photo .bg{width:100%;height:auto;aspect-ratio:1340/793;object-fit:cover;object-position:left center;display:block;clip-path:url(#bars)}
+.photo .bg{width:100%;height:auto;aspect-ratio:1340/793;object-fit:cover;object-position:left center;display:block}
 main{max-width:1240px;margin:0 auto;padding:34px var(--pad) 0}
 section{border-top:1px solid var(--ink);padding:22px 0 84px;display:flex;flex-wrap:wrap;gap:20px 48px;scroll-margin-top:16px}
 section:last-child{padding-bottom:64px}
@@ -100,3 +100,18 @@ tr:hover td:last-child::after{background-color:rgba(242,244,245,.1)}
 .photo .bg{opacity:0;transition:opacity .7s ease}
 .photo .bg.in{opacity:1}
 @media (prefers-reduced-motion:reduce){.photo .bg{transition:none}}
+.photo .bar{position:relative;clip-path:url(#bar1);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.photo .b2{position:absolute;inset:0;clip-path:url(#bar2)}
+.photo .col{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:0;transition:opacity .5s ease}
+@media (hover:hover){.photo .bar:hover{transform:translateX(-10px)}.photo .bar:hover .col{opacity:1}}
+@media (prefers-reduced-motion:reduce){.photo .bar,.photo .col{transition:none}.photo .bar:hover{transform:none}}
+.icon{position:relative;overflow:hidden;isolation:isolate;transition:color .3s ease,border-color .3s ease,background-color .3s ease}
+.icon>*{position:relative;z-index:1}
+.icon::before{content:"";position:absolute;inset:-2px;z-index:0;opacity:0;transition:opacity .3s ease}
+.icon.li::before{background:#0a66c2}
+.icon.x::before{background:#fff}
+.icon.ig::before{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.icon.li:hover,.icon.ig:hover{background:none;color:#fff;border-color:transparent}
+.icon.x:hover{background:none;color:#000;border-color:#fff}
+.icon.li:hover::before,.icon.x:hover::before,.icon.ig:hover::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.icon,.icon::before{transition:none}}

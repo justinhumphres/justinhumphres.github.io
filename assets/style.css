@@ -78,14 +78,14 @@ footer a{color:var(--ink);text-underline-offset:.2em}
 @media (max-width:700px){.foot{grid-template-columns:1fr auto;padding-top:32px}.fmark{grid-column:1/-1;justify-self:start;order:-1}}
 @media (hover:hover){
 th,td{transition:background-color .3s ease,color .3s ease,text-indent .3s ease}
-tr:hover th,tr:hover td{background-color:rgba(242,244,245,.1)}
+tr:hover th,tr:hover td{background-color:rgba(124,92,255,.2)}
 tr:hover th{border-radius:8px 0 0 8px}
 th .t{display:inline-block;transition:transform .3s ease}
 tr:hover th .t{transform:translateX(14px)}
 tr:hover td{color:var(--ink)}
 td:last-child{position:relative}
 td:last-child::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:14px;border-radius:0 8px 8px 0;background-color:transparent;transition:background-color .3s ease}
-tr:hover td:last-child::after{background-color:rgba(242,244,245,.1)}
+tr:hover td:last-child::after{background-color:rgba(124,92,255,.2)}
 }
 @media (prefers-reduced-motion:reduce){tr,th,td,th .t,td .v{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}
@@ -120,3 +120,12 @@ h1 .first,#last{background:linear-gradient(100deg,#3d3dff 0%,#5a3bff 45%,#c636ff
 @media (hover:hover){h1 .first:hover,#last:hover{color:transparent}}
 @media (prefers-reduced-motion:reduce){h1 .first,#last{transition:none}}
 h1 .first,#last,.photo .bar,header .mark{cursor:default}
+::selection{background:#6a3dff;color:#fff}
+:focus-visible{outline-color:#a98bff}
+.links .name,.totop span{background:linear-gradient(100deg,#8f78ff 0%,#b25cff 55%,#dc5cff 100%);-webkit-background-clip:text;background-clip:text;color:var(--ink);transition:color .35s ease,text-decoration-color .35s ease}
+@media (hover:hover){
+.links a:hover .name,.totop:hover span{color:transparent;text-decoration-color:#b25cff}
+.totop:hover svg{color:#b25cff}
+.mark:hover rect{fill:url(#mg)}
+.fmark:hover .mark rect{fill:url(#mg)}
+}

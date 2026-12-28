@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=1798437654">
+<link rel="stylesheet" href="assets/style.css?v=1798439864">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr'+(location.hash?'':' intro');setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
 </head>
@@ -260,13 +260,6 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px 0px 0px', threshold: 0 });
   secs.forEach(function (s) { if (!s.classList.contains('still')) io.observe(s); });
-  var photo = document.querySelector('.photo'), tick = false;
-  function drift() {
-    tick = false;
-    var h = photo.offsetHeight + photo.offsetTop || 1;
-    photo.style.setProperty('--s', Math.max(0, Math.min(1, window.scrollY / h)).toFixed(3));
-  }
-  if (photo) { window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(drift); } }, { passive: true }); drift(); }
 })();
 </script>
 </body>

@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=1798434282">
+<link rel="stylesheet" href="assets/style.css?v=1798437654">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr'+(location.hash?'':' intro');setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
 </head>
@@ -192,15 +192,17 @@
         if (done) return;
         var p = Math.min(1, (now - t0) / DUR);
         place(p);
+        if (p >= 0.5) reveal();
         if (p < 1) requestAnimationFrame(step); else finish();
       })(t0);
     }
     function onWheel(e) { if (e.deltaY > 0) play(); }
     function onScroll() { if (window.scrollY > 0) play(); }
     function onKey(e) { if (/^(Enter|Escape|Tab| |ArrowDown|PageDown|End)$/.test(e.key)) play(); }
-    function finish() {
-      if (done) return; done = true;
-      place(1); svg.style.transformOrigin = landAt; svg.classList.add('land');
+    var shown = false;
+    function reveal() {
+      // start fading the page in while the moustache is still on its way, so both arrive together
+      if (shown) return; shown = true;
       root.classList.remove('intro'); root.classList.add('intro-done');
       root.style.height = '';
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -209,10 +211,13 @@
       // hold the page at the top while it fades in, so leftover scroll momentum does not carry past the hero
       var hold = function (e) { e.preventDefault(); }, pin = function () { if (window.scrollY) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
       window.addEventListener('wheel', hold, { passive: false }); window.addEventListener('touchmove', hold, { passive: false }); window.addEventListener('scroll', pin);
-      setTimeout(function () {
-        window.removeEventListener('wheel', hold); window.removeEventListener('touchmove', hold); window.removeEventListener('scroll', pin);
-        if (box) box.remove();
-      }, 1000);
+      setTimeout(function () { window.removeEventListener('wheel', hold); window.removeEventListener('touchmove', hold); window.removeEventListener('scroll', pin); }, 1500);
+    }
+    function finish() {
+      if (done) return; done = true;
+      reveal();
+      place(1); svg.style.transformOrigin = landAt; svg.classList.add('land');
+      setTimeout(function () { root.classList.remove('intro-live'); if (box) box.remove(); }, 800);
     }
     try {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -226,7 +231,7 @@
         bars.push({ el: el, x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height'), lag: row * 0.085 + (side > 0 ? 0.03 : 0) });
       });
       box.appendChild(svg);
-      document.body.appendChild(box);
+      document.body.appendChild(box); root.classList.add('intro-live');
       measure(); place(0);
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('wheel', onWheel, { passive: true });
@@ -235,7 +240,7 @@
       window.addEventListener('keydown', onKey);
       box.addEventListener('click', play);
       setTimeout(play, 3100);   // after one bounce it sets off on its own; a click or scroll starts it sooner
-    } catch (err) { done = true; root.classList.remove('intro'); root.style.height = ''; if (box) box.remove(); }
+    } catch (err) { done = true; root.classList.remove('intro', 'intro-live'); root.style.height = ''; if (box) box.remove(); }
   })();
   var secs = document.querySelectorAll('main section');
   secs.forEach(function (s) {

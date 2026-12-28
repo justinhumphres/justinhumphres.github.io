@@ -190,3 +190,4 @@ html.intro-done .intro-mark{pointer-events:none}
 @keyframes intro-combloop{0%,18%,100%{transform:none}8%{transform:translateX(calc(var(--d)*var(--amp,30px)))}}
 @keyframes intro-twitch{0%,24%,44%,100%{transform:none}29%{transform:translateX(calc(var(--nudge,10px)*-1)) rotate(-5deg)}35%{transform:translateX(var(--nudge,10px)) rotate(5deg)}40%{transform:translateX(calc(var(--nudge,10px)*-.66)) rotate(-3deg)}}
 @keyframes intro-comb{0%,100%{transform:none}45%{transform:translateX(calc(var(--d)*5px))}}
+html.intro-live header .mark{visibility:hidden}

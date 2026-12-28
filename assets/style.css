@@ -124,3 +124,9 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .crow:hover .icon.x{background:none;color:#000;border-color:#fff}
 .crow:hover .icon.li::before,.crow:hover .icon.x::before,.crow:hover .icon.ig::before{opacity:1}
 .portrait{width:clamp(132px,21vw,236px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;display:block}
+.portrait{width:clamp(164px,27vw,320px)}
+.crow{font-size:17px;gap:13px}
+.crow .icon{width:42px;height:42px;border-radius:12px;font-size:18px}
+.crow .icon svg{width:20px;height:20px}
+.clist{gap:10px}
+.contact{gap:20px}

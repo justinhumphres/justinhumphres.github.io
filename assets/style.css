@@ -140,3 +140,8 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @media (min-width:701px){.clist{grid-template-columns:118px auto;gap:14px 0}}
 .totop .dom{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--mute);text-decoration:none}
 .contact{flex-direction:row-reverse}
+.bun{position:relative;flex:none;display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}
+.bun .glitch{position:absolute;inset:0;background-size:1600% 100%;background-position:0 0;background-repeat:no-repeat;opacity:0;transition:opacity .2s ease}
+@keyframes bun{to{background-position:106.6667% 0}}
+@media (hover:hover){.links a:hover .glitch{opacity:1;animation:bun 1.6s steps(16) infinite}}
+@media (prefers-reduced-motion:reduce){.links a:hover .glitch{animation:none}}

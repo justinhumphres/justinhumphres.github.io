@@ -29,9 +29,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=1798429492">
+<link rel="stylesheet" href="assets/style.css?v=1798429652">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
-<script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' sr'</script>
+<script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr';setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -150,6 +150,11 @@
 (function () {
   var root = document.documentElement;
   if (!/(^| )sr( |$)/.test(root.className)) return;
+  var show = function () { root.classList.add('ready'); };
+  var hero = document.querySelector('.photo img');
+  if (hero && !hero.complete) { hero.addEventListener('load', show); hero.addEventListener('error', show); }
+  else if (hero && hero.decode) hero.decode().then(show, show);
+  else show();
   var secs = document.querySelectorAll('main section');
   secs.forEach(function (s) {
     if (s.id === 'about' || s.id === 'work') { s.classList.add('in', 'still'); return; }

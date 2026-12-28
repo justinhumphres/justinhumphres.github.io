@@ -138,7 +138,6 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .contact{align-items:center}
 @media (min-width:701px){.clist{display:grid;grid-template-columns:auto auto;gap:14px 44px;justify-content:start}}
 @media (min-width:701px){.clist{grid-template-columns:118px auto;gap:14px 0}}
-.totop .dom{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--mute);text-decoration:none}
 .contact{flex-direction:row-reverse}
 .bun{position:relative;flex:none;display:block;width:96px;height:96px;border-radius:50%;overflow:hidden}
 .bun .glitch{position:absolute;inset:0;background-size:3000% 100%;background-position:0 0;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease}
@@ -157,3 +156,8 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @keyframes combloop{0%,18%,100%{transform:translateX(0)}8%{transform:translateX(calc(var(--d)*11px))}}
 @keyframes twitchloop{0%,24%,44%,100%{transform:none}29%{transform:translateX(-3px) rotate(-5deg)}35%{transform:translateX(3px) rotate(5deg)}40%{transform:translateX(-2px) rotate(-3deg)}}
 }
+.foot{grid-template-columns:1fr auto;gap:26px 22px}
+.foot .totop{order:1;justify-self:end}
+.foot .fmark{order:2;grid-column:1/-1;justify-self:center}
+.fmark .mark{width:64px}
+@media (max-width:700px){.foot{grid-template-columns:1fr auto}.fmark{grid-column:1/-1;justify-self:center;order:2}}

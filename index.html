@@ -31,6 +31,7 @@
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
+<script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className+=' sr'</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -143,6 +144,36 @@
     for (var i = n - 1; i >= 0; i--) { var j = n - 1 - i; s += String.fromCharCode(k[i] - ((j * 7) % 13) - 3); }
     window.location.href = ['ma', 'il', 'to'].join('') + String.fromCharCode(58) + s;
   });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!/(^| )sr( |$)/.test(root.className)) return;
+  var secs = document.querySelectorAll('main section');
+  secs.forEach(function (s) {
+    var items = [], h = s.querySelector('h2'), body = s.querySelector('.body') || s;
+    if (h) items.push(h);
+    Array.prototype.forEach.call(body.children, function (c) {
+      if (c === h) return;
+      var rows = c.querySelectorAll ? c.querySelectorAll('tr, .links a, .clist li:not([hidden]), .portrait') : [];
+      if (c.matches('.portrait')) items.push(c);
+      else if (rows.length) Array.prototype.push.apply(items, rows);
+      else items.push(c);
+    });
+    items.forEach(function (el, n) { el.classList.add('rv'); el.style.setProperty('--n', Math.min(n, 9)); });
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  secs.forEach(function (s) { io.observe(s); });
+  var photo = document.querySelector('.photo'), tick = false;
+  function drift() {
+    tick = false;
+    var h = photo.offsetHeight + photo.offsetTop || 1;
+    photo.style.setProperty('--s', Math.max(0, Math.min(1, window.scrollY / h)).toFixed(3));
+  }
+  if (photo) { window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(drift); } }, { passive: true }); drift(); }
 })();
 </script>
 </body>

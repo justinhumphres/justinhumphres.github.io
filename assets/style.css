@@ -176,3 +176,10 @@ html.sr main section.still::before{transition:none}
 html.sr body{opacity:0}
 html.sr.ready body{opacity:1;transition:opacity .8s ease}
 html.sr .photo .bg{opacity:1;transition:none}
+html.intro body{position:fixed;top:0;left:0;right:0}
+html.intro body>*:not(.intro-mark){opacity:0;pointer-events:none}
+html.intro-done body>*:not(.intro-mark){transition:opacity .9s ease}
+.intro-mark{position:fixed;z-index:50;transform-origin:0 0;color:var(--ink);will-change:transform;cursor:pointer}
+.intro-mark .mark{display:block;width:100%;height:auto}
+.intro-cue{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);font-size:1.6px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+html.intro-done .intro-mark{pointer-events:none}

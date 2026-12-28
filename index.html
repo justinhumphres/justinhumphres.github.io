@@ -29,9 +29,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=1798429652">
+<link rel="stylesheet" href="assets/style.css?v=1798429918">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
-<script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr';setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
+<script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr'+(location.hash?'':' intro');setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -155,6 +155,62 @@
   if (hero && !hero.complete) { hero.addEventListener('load', show); hero.addEventListener('error', show); }
   else if (hero && hero.decode) hero.decode().then(show, show);
   else show();
+  (function () {
+    if (!root.classList.contains('intro')) return;
+    var done = false, src = document.querySelector('header .mark'), box, cue;
+    function finish() {
+      if (done) return; done = true;
+      place(1);
+      root.classList.remove('intro'); root.classList.add('intro-done');
+      root.style.height = '';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+      // hold the page at the top while it fades in, so leftover scroll momentum does not carry past the hero
+      var hold = function (e) { e.preventDefault(); }, pin = function () { if (window.scrollY) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+      window.addEventListener('wheel', hold, { passive: false }); window.addEventListener('touchmove', hold, { passive: false }); window.addEventListener('scroll', pin);
+      setTimeout(function () {
+        window.removeEventListener('wheel', hold); window.removeEventListener('touchmove', hold); window.removeEventListener('scroll', pin);
+        if (box) box.remove();
+      }, 950);
+    }
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      box = document.createElement('div'); box.className = 'intro-mark'; box.setAttribute('aria-hidden', 'true');
+      box.appendChild(src.cloneNode(true));
+      cue = document.createElement('span'); cue.className = 'intro-cue'; cue.textContent = 'Scroll';
+      box.appendChild(cue);
+      document.body.appendChild(box);
+      var to, from;
+      var measure = function () {
+        var r = src.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+        to = { x: r.left, y: r.top, w: r.width, h: r.height };
+        var w = Math.min(vw * 0.62, 760), h = w * r.height / r.width;
+        from = { x: (vw - w) / 2, y: (vh - h) / 2, w: w };
+        box.style.left = to.x + 'px'; box.style.top = to.y + 'px'; box.style.width = to.w + 'px';
+        root.style.height = Math.round(vh * 1.9) + 'px';
+        cue.style.fontSize = (12 * to.w / from.w) + 'px'; cue.style.top = 'calc(100% + ' + (26 * to.w / from.w) + 'px)';
+      };
+      var place = function (p) {
+        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        var s = from.w / to.w + (1 - from.w / to.w) * e;
+        box.style.transform = 'translate(' + ((from.x - to.x) * (1 - e)) + 'px,' + ((from.y - to.y) * (1 - e)) + 'px) scale(' + s + ')';
+        cue.style.opacity = Math.max(0, 1 - p * 6);
+      };
+      var onScroll = function () {
+        var p = Math.min(1, window.scrollY / (window.innerHeight * 0.85));
+        place(p);
+        if (p >= 1) finish();
+      };
+      var onKey = function (e) { if (e.key === 'Enter' || e.key === 'Escape' || e.key === 'Tab') finish(); };
+      measure(); place(0);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { if (!done) { measure(); onScroll(); } });
+      window.addEventListener('keydown', onKey);
+      box.addEventListener('click', finish);
+    } catch (err) { done = false; place = function () {}; root.classList.remove('intro'); root.style.height = ''; if (box) box.remove(); }
+  })();
   var secs = document.querySelectorAll('main section');
   secs.forEach(function (s) {
     if (s.id === 'about' || s.id === 'work') { s.classList.add('in', 'still'); return; }

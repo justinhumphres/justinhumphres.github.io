@@ -165,7 +165,7 @@
   });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  }, { rootMargin: '0px 0px 0px 0px', threshold: 0 });
   secs.forEach(function (s) { io.observe(s); });
   var photo = document.querySelector('.photo'), tick = false;
   function drift() {

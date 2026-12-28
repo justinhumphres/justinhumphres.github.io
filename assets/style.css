@@ -172,3 +172,4 @@ html.sr .photo .b1{transform:translateX(calc(var(--s,0)*-3.5%));transition:none}
 html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}
 #about .body{container-type:inline-size}
 #about p:not(.lead){font-size:clamp(17px,1.4vw,20px);line-height:1.5}
+html.sr main section.still::before{transition:none}

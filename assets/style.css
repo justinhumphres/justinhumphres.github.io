@@ -132,3 +132,6 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .contact{gap:20px}
 #contact{padding:44px 0;align-items:center}
 #contact h2{align-self:flex-start}
+#contact{padding:22px 0;align-items:flex-start}
+.contact{align-items:flex-start}
+.portrait{width:clamp(148px,23vw,272px);margin:14px 0}

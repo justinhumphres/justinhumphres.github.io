@@ -146,3 +146,14 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @media (hover:hover){.links a:hover .glitch{opacity:1;animation:bun 2.4s steps(30) infinite}}
 @media (prefers-reduced-motion:reduce){.links a:hover .glitch{animation:none}}
 .contact{justify-content:flex-end;gap:clamp(20px,4vw,52px)}
+.foot{grid-template-columns:1fr auto auto;gap:20px 22px}
+.foot .totop{order:1;justify-self:end}
+.foot .fmark{order:2}
+.fmark .mark{width:52px}
+@media (max-width:700px){.foot{grid-template-columns:1fr auto auto}.fmark{grid-column:auto;justify-self:end;order:2}}
+@media (prefers-reduced-motion:no-preference){
+.fmark .mark,.fmark .mark:hover{animation:twitchloop 3s ease-in-out infinite}
+.fmark .mark rect,.fmark .mark:hover rect{animation:combloop 3s cubic-bezier(.3,1.5,.5,1) infinite both;animation-delay:calc(var(--i)*55ms)}
+@keyframes combloop{0%,18%,100%{transform:translateX(0)}8%{transform:translateX(calc(var(--d)*11px))}}
+@keyframes twitchloop{0%,24%,44%,100%{transform:none}29%{transform:translateX(-3px) rotate(-5deg)}35%{transform:translateX(3px) rotate(5deg)}40%{transform:translateX(-2px) rotate(-3deg)}}
+}

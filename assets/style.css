@@ -139,3 +139,4 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @media (min-width:701px){.clist{display:grid;grid-template-columns:auto auto;gap:14px 44px;justify-content:start}}
 @media (min-width:701px){.clist{grid-template-columns:118px auto;gap:14px 0}}
 .totop .dom{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:var(--mute);text-decoration:none}
+.contact{flex-direction:row-reverse}

@@ -171,6 +171,6 @@ html.sr .in .rv:not(tr),html.sr .in tr.rv>*{opacity:1;transform:none}
 html.sr .photo .b1{transform:translateX(calc(var(--s,0)*-3.5%));transition:none}
 html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}
 #about .body{container-type:inline-size}
-#about .shout{margin:0 0 18px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;text-align:left;line-height:1;letter-spacing:0;hyphens:none;color:var(--ink)}
-#about .shout{white-space:nowrap;font-size:5.85cqw}
-#about .shout span{display:inline}
+#about .shout{margin:0 0 26px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;text-align:left;line-height:1.1;letter-spacing:0;hyphens:none;color:var(--ink)}
+#about .shout{font-size:clamp(25px,5.1cqw,42px);text-wrap:balance}
+#about p:not(.shout){font-size:clamp(18px,1.5vw,21px);line-height:1.5}

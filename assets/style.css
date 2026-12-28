@@ -173,4 +173,4 @@ html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}
 #about .body{container-type:inline-size}
 #about .shout{margin:0 0 26px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:none;text-align:left;line-height:1.14;letter-spacing:.005em;letter-spacing:0;hyphens:none;color:var(--ink)}
 #about .shout{font-size:clamp(25px,5.1cqw,42px);text-wrap:balance}
-#about p:not(.shout){font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+#about p:not(.shout){font-size:clamp(17px,1.4vw,20px);line-height:1.5}

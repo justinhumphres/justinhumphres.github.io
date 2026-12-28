@@ -135,3 +135,5 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 #contact{padding:22px 0;align-items:flex-start}
 .contact{align-items:flex-start}
 .portrait{width:clamp(148px,23vw,272px);margin:14px 0}
+.contact{align-items:center}
+@media (min-width:701px){.clist{display:grid;grid-template-columns:auto auto;gap:14px 44px;justify-content:start}}

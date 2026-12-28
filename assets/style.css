@@ -161,3 +161,7 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .foot .fmark{order:2;grid-column:1/-1;justify-self:center}
 .fmark .mark{width:64px}
 @media (max-width:700px){.foot{grid-template-columns:1fr auto}.fmark{grid-column:1/-1;justify-self:center;order:2}}
+.foot{grid-template-columns:1fr auto 1fr;gap:20px 32px}
+.foot .fmark{order:0;grid-column:auto;justify-self:center}
+.foot .totop{order:0;justify-self:end}
+@media (max-width:700px){.foot{grid-template-columns:1fr auto 1fr;gap:16px}.fmark{grid-column:auto;justify-self:center;order:0}.fmark .mark{width:48px}}

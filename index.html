@@ -29,7 +29,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/justin-humphres.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=1798430236">
+<link rel="stylesheet" href="assets/style.css?v=1798430496">
 <noscript><style>.photo .bg{opacity:1!important}</style></noscript>
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' sr'+(location.hash?'':' intro');setTimeout(function(){document.documentElement.classList.add('ready')},2500)}</script>
 </head>
@@ -157,8 +157,8 @@
   else show();
   (function () {
     if (!root.classList.contains('intro')) return;
-    var done = false, src = document.querySelector('header .mark'), box, svg, cue, bars = [], to, from;
-    var NS = 'http://www.w3.org/2000/svg', LAG = 0.3;
+    var done = false, playing = false, src = document.querySelector('header .mark'), box, svg, bars = [], to, from, landAt;
+    var NS = 'http://www.w3.org/2000/svg', LAG = 0.3, DUR = 1250;
     function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     function place(p) {
       // each row leaves a beat after the one above it, so the moustache peels apart and streams up to the header
@@ -170,32 +170,39 @@
         b.el.setAttribute('x', ox + b.x * s); b.el.setAttribute('y', oy + b.y * s);
         b.el.setAttribute('width', b.w * s); b.el.setAttribute('height', b.h * s); b.el.setAttribute('rx', b.h * s / 2);
       });
-      cue.style.opacity = Math.max(0, 1 - p * 7);
-      svg.classList.toggle('go', p > 0.004);
     }
     function measure() {
       var r = src.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
       var w = Math.min(vw * 0.64, 780), h = w * 63 / 200;
       to = { x: r.left, y: r.top, s: r.width / 200 };
-      from = { x: (vw - w) / 2, y: (vh - h) / 2 - vh * 0.02, s: w / 200 };
-      cue.style.top = Math.round(from.y + h + Math.max(28, vh * 0.05)) + 'px';
-      svg.style.transformOrigin = (r.left + r.width / 2) + 'px ' + r.bottom + 'px';
+      from = { x: (vw - w) / 2, y: (vh - h) / 2, s: w / 200 };
+      landAt = (r.left + r.width / 2) + 'px ' + r.bottom + 'px';
+      svg.style.transformOrigin = (vw / 2) + 'px ' + (from.y + h) + 'px';
+      svg.style.setProperty('--amp', (11 * from.s) + 'px'); svg.style.setProperty('--nudge', (3 * from.s) + 'px');
       root.style.height = Math.round(vh * 2) + 'px';
     }
-    function onScroll() {
-      var p = Math.min(1, window.scrollY / (window.innerHeight * 0.95));
-      place(p);
-      if (p >= 1) finish();
+    function play() {
+      if (playing || done) return; playing = true;
+      svg.classList.add('go');
+      var t0 = performance.now();
+      (function step(now) {
+        if (done) return;
+        var p = Math.min(1, (now - t0) / DUR);
+        place(p);
+        if (p < 1) requestAnimationFrame(step); else finish();
+      })(t0);
     }
-    function onKey(e) { if (e.key === 'Enter' || e.key === 'Escape' || e.key === 'Tab') finish(); }
+    function onWheel(e) { if (e.deltaY > 0) play(); }
+    function onScroll() { if (window.scrollY > 0) play(); }
+    function onKey(e) { if (/^(Enter|Escape|Tab| |ArrowDown|PageDown|End)$/.test(e.key)) play(); }
     function finish() {
       if (done) return; done = true;
-      place(1); svg.classList.add('land');
+      place(1); svg.style.transformOrigin = landAt; svg.classList.add('land');
       root.classList.remove('intro'); root.classList.add('intro-done');
       root.style.height = '';
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll); window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchmove', play); window.removeEventListener('keydown', onKey);
       // hold the page at the top while it fades in, so leftover scroll momentum does not carry past the hero
       var hold = function (e) { e.preventDefault(); }, pin = function () { if (window.scrollY) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
       window.addEventListener('wheel', hold, { passive: false }); window.addEventListener('touchmove', hold, { passive: false }); window.addEventListener('scroll', pin);
@@ -215,14 +222,15 @@
         svg.appendChild(el);
         bars.push({ el: el, x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height'), lag: row * 0.085 + (side > 0 ? 0.03 : 0) });
       });
-      cue = document.createElement('span'); cue.className = 'intro-cue'; cue.textContent = 'Scroll';
-      box.appendChild(svg); box.appendChild(cue);
+      box.appendChild(svg);
       document.body.appendChild(box);
       measure(); place(0);
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', function () { if (!done) { measure(); onScroll(); } });
+      window.addEventListener('wheel', onWheel, { passive: true });
+      window.addEventListener('touchmove', play, { passive: true });
+      window.addEventListener('resize', function () { if (!done && !playing) { measure(); place(0); } });
       window.addEventListener('keydown', onKey);
-      box.addEventListener('click', finish);
+      box.addEventListener('click', play);
     } catch (err) { done = true; root.classList.remove('intro'); root.style.height = ''; if (box) box.remove(); }
   })();
   var secs = document.querySelectorAll('main section');

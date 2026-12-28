@@ -158,3 +158,14 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .crow:hover .icon.li::before,.crow:hover .icon.x::before,.crow:hover .icon.ig::before{opacity:1}
 @media (max-width:700px){.contact{grid-template-columns:1fr;gap:22px}.portrait{width:132px}}
 @media (prefers-reduced-motion:reduce){.crow .val{transition:none}}
+.jhd{display:block;flex:none;width:96px;height:96px;color:var(--ink);overflow:visible}
+.jhd .draw{stroke-dasharray:1;stroke-dashoffset:0}
+.jhd .l{transform-box:fill-box;transform-origin:50% 100%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.links a:hover .jhd .draw{animation:jhd-draw 1s cubic-bezier(.6,0,.3,1) both}
+.links a:hover .jhd .l{animation:jhd-rise .42s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.35s + var(--i)*45ms)}
+.links a:hover .jhd .r2{animation-name:jhd-set}
+}
+@keyframes jhd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes jhd-rise{from{opacity:0;transform:translateY(70px) scaleY(0)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes jhd-set{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}

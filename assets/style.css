@@ -163,10 +163,10 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 .clist li[hidden]{display:none}
 .clist li[hidden]+li{border-top:1px solid var(--rule)}
 html.sr main section{border-top-color:transparent;position:relative}
-html.sr main section::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.65,0,.2,1)}
+html.sr main section::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.35s cubic-bezier(.65,0,.2,1)}
 html.sr main section.in::before{transform:scaleX(1)}
-html.sr .rv:not(tr){opacity:0;transform:translateY(-16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.08s + var(--n)*60ms)}
-html.sr tr.rv>*{opacity:0;transform:translateY(-12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.08s + var(--n)*60ms)}
+html.sr .rv:not(tr){opacity:0;transform:translateY(-16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.12s + var(--n)*85ms)}
+html.sr tr.rv>*{opacity:0;transform:translateY(-12px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.12s + var(--n)*85ms)}
 html.sr .in .rv:not(tr),html.sr .in tr.rv>*{opacity:1;transform:none}
 html.sr .photo .b1{transform:translateX(calc(var(--s,0)*-3.5%));transition:none}
 html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}

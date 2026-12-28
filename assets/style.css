@@ -145,3 +145,4 @@ h1 .first,#last,.photo .bar,header .mark{cursor:default}
 @keyframes bun{to{background-position:103.4483% 0}}
 @media (hover:hover){.links a:hover .glitch{opacity:1;animation:bun 2.4s steps(30) infinite}}
 @media (prefers-reduced-motion:reduce){.links a:hover .glitch{animation:none}}
+.contact{justify-content:flex-end;gap:clamp(20px,4vw,52px)}

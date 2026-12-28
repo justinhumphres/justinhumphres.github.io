@@ -170,3 +170,8 @@ html.sr tr.rv>*{opacity:0;transform:translateY(-12px);transition:opacity .85s ea
 html.sr .in .rv:not(tr),html.sr .in tr.rv>*{opacity:1;transform:none}
 html.sr .photo .b1{transform:translateX(calc(var(--s,0)*-3.5%));transition:none}
 html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}
+#about .body{container-type:inline-size}
+#about .shout{margin:2px 0 24px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;text-align:left;line-height:.92;letter-spacing:0;hyphens:none;color:var(--ink)}
+#about .shout span{display:block;white-space:nowrap}
+#about .shout .s1{font-size:9.48cqw}
+#about .shout .s2{font-size:15.86cqw;margin-top:.04em}

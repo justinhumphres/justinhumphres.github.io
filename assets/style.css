@@ -115,3 +115,12 @@ tr:hover td:last-child::after{background-color:rgba(255,255,255,.09)}
 @media (prefers-reduced-motion:reduce){.icon,.icon::before{transition:none}}
 #last{display:inline-block}
 h1 .first,#last,.photo .bar,header .mark{cursor:default}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.crow{display:inline-flex;align-items:center;gap:16px;background:none;border:0;padding:0;margin:0;color:var(--ink);font:inherit;font-size:var(--lead);cursor:pointer;text-decoration:none}
+.crow:hover{color:var(--ink)}
+.crow:hover .icon{background:var(--ink);color:#000}
+.crow:hover .icon.li,.crow:hover .icon.ig{background:none;color:#fff;border-color:transparent}
+.crow:hover .icon.x{background:none;color:#000;border-color:#fff}
+.crow:hover .icon.li::before,.crow:hover .icon.x::before,.crow:hover .icon.ig::before{opacity:1}
+.portrait{width:clamp(132px,21vw,236px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;display:block}

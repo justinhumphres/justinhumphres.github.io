@@ -175,5 +175,3 @@ html.sr .photo .b2{transform:translateX(calc(var(--s,0)*3.5%));transition:none}
 #about .shout{font-size:3.64cqw;text-wrap:wrap}
 @media (max-width:700px){#about .shout{font-size:6.5cqw}}
 #about p:not(.shout){font-size:clamp(17px,1.4vw,20px);line-height:1.5}
-html.sr header,html.sr .role,html.sr main,html.sr footer{animation:in-rest .6s ease .7s backwards}
-@keyframes in-rest{from{opacity:0}to{opacity:1}}

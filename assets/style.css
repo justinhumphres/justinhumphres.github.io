@@ -77,15 +77,6 @@ footer{max-width:1240px;margin:0 auto;padding:0 var(--pad) 56px;font-size:14px;c
 footer a{color:var(--ink);text-underline-offset:.2em}
 @media (max-width:700px){.foot{grid-template-columns:1fr auto;padding-top:32px}.fmark{grid-column:1/-1;justify-self:start;order:-1}}
 @media (hover:hover){
-th,td{transition:background-color .3s ease,color .3s ease,text-indent .3s ease}
-tr:hover th,tr:hover td{background-color:rgba(255,255,255,.09)}
-tr:hover th{border-radius:8px 0 0 8px}
-th .t{display:inline-block;transition:transform .3s ease}
-tr:hover th .t{transform:translateX(14px)}
-tr:hover td{color:var(--ink)}
-td:last-child{position:relative}
-td:last-child::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:14px;border-radius:0 8px 8px 0;background-color:transparent;transition:background-color .3s ease}
-tr:hover td:last-child::after{background-color:rgba(255,255,255,.09)}
 }
 @media (prefers-reduced-motion:reduce){tr,th,td,th .t,td .v{transition:none}}
 .school-link{display:inline-block;transition:opacity .25s ease}
